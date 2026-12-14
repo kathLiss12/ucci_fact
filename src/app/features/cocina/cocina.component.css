@@ -1,0 +1,38 @@
+.pagina { max-width: 1200px; margin: 0 auto; padding: 24px; }
+.titulo { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+h1 { color: var(--color-vino); margin: 0; }
+.tablero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.pedido {
+  background: #fff;
+  border: 1px solid var(--color-borde);
+  border-left: 8px solid var(--acento);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--sombra);
+}
+.pedido.pendiente { --acento: #d9534f; background: #fff6f5; }
+.pedido.preparacion { --acento: #e0a21b; background: #fffaf0; }
+.pedido.listo { --acento: #3c9a4d; background: #f3faf4; }
+.pedido header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pedido h2 { margin: 0; font-size: 1.15rem; }
+.etiqueta { background: var(--acento); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.meta { color: var(--color-texto-suave); margin: 6px 0 10px; }
+ul { margin: 0 0 14px; padding-left: 18px; }
+li { padding: 2px 0; }
+.botones { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn-estado {
+  flex: 1; min-width: 90px; padding: 7px 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+  border: 1.5px solid var(--color-vino); background: #fff; color: var(--color-vino); border-radius: 8px;
+}
+.btn-estado:hover:not(:disabled) { background: var(--color-vino); color: #fff; }
+.btn-estado.activo { background: var(--acento); border-color: var(--acento); color: #fff; cursor: default; }
+
+@media (max-width: 1024px) {
+  .tablero { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .pagina { padding: 16px; }
+  .tablero { grid-template-columns: 1fr; }
+}
+.vacio { color: var(--color-texto-suave); text-align: center; padding: 40px 0; }
+.error-cocina { background: #f8dede; color: var(--color-error); padding: 10px 12px; border-radius: 8px; }

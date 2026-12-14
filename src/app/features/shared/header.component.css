@@ -1,0 +1,30 @@
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 28px;
+  background: var(--color-vino);
+  color: var(--color-crema);
+  border-bottom: 3px solid var(--color-dorado);
+}
+.marca { display: flex; align-items: center; gap: 12px; }
+.logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-dorado);
+  color: var(--color-vino-oscuro);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.nombre { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.5px; }
+.sesion { display: flex; align-items: center; gap: 16px; }
+.usuario { font-size: 0.95rem; }
+@media (max-width: 768px) {
+  .barra { padding: 10px 14px; }
+  .nombre { font-size: 1rem; }
+  .usuario { display: none; }
+}

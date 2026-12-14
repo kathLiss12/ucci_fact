@@ -1,0 +1,66 @@
+<app-header />
+
+<main class="pagina">
+  <h1>Gestión de pedidos</h1>
+
+  <div class="columnas">
+    <!-- Columna izquierda: menú -->
+    <section class="menu">
+      <h2>Menú del día</h2>
+      <div class="rejilla">
+        @for (plato of platos; track plato.id) {
+          <article class="plato">
+            <div class="emoji">{{ emoji(plato) }}</div>
+            <h3>{{ plato.nombre }}</h3>
+            <p class="precio">{{ moneda(plato.precio) }}</p>
+            <div class="accion">
+              <input type="number" min="1" step="1" [attr.aria-label]="'Cantidad de ' + plato.nombre"
+                [ngModel]="cantidadDe(plato)" (ngModelChange)="cantidades[plato.id] = $event" />
+              <button type="button" class="btn btn-primario" (click)="agregar(plato)">Agregar</button>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- Columna derecha: detalle -->
+    <aside class="detalle">
+      <h2>Detalle del pedido</h2>
+
+      <label for="mesa">Mesa</label>
+      <select id="mesa" [(ngModel)]="mesaSeleccionada">
+        @for (mesa of mesas; track mesa) {
+          <option [ngValue]="mesa">Mesa {{ mesa }}</option>
+        }
+      </select>
+
+      @if (detalle.length === 0) {
+        <p class="vacio">Aún no hay platos agregados.</p>
+      } @else {
+        <ul class="lista">
+          @for (linea of detalle; track linea.plato.id; let i = $index) {
+            <li>
+              <div class="info">
+                <strong>{{ linea.plato.nombre }}</strong>
+                <span>{{ linea.cantidad }} × {{ moneda(linea.precio) }}</span>
+              </div>
+              <span class="subtotal">{{ moneda(linea.subtotal) }}</span>
+              <button type="button" class="btn-quitar" (click)="quitar(i)" aria-label="Quitar">✕</button>
+            </li>
+          }
+        </ul>
+      }
+
+      <div class="total">
+        <span>Presupuesto inicial</span>
+        <strong>{{ moneda(total) }}</strong>
+      </div>
+
+      <button type="button" class="btn btn-primario registrar" (click)="registrar()">Registrar pedido</button>
+
+      @if (mensaje) {
+        <p class="mensaje" [class.mensaje-error]="mensajeEsError">{{ mensaje }}</p>
+      }
+    </aside>
+  </div>
+</main>

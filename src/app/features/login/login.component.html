@@ -1,0 +1,36 @@
+<main class="fondo">
+  <section class="tarjeta">
+    <div class="logo">SR</div>
+    <h1>Software Restaurante</h1>
+    <p class="subtitulo">Inicia sesión para continuar</p>
+
+    <form (ngSubmit)="ingresar()" novalidate>
+      <label for="usuario">Usuario</label>
+      <input id="usuario" name="usuario" type="text" [(ngModel)]="usuario" placeholder="Ej: mozo" autocomplete="off"
+        [class.invalido]="intentoEnviado && !usuario.trim()" />
+      @if (intentoEnviado && !usuario.trim()) {
+        <p class="error">Ingresa tu usuario.</p>
+      }
+
+      <label for="contrasena">Contraseña</label>
+      <input id="contrasena" name="contrasena" type="password" [(ngModel)]="contrasena" placeholder="Tu contraseña"
+        [class.invalido]="intentoEnviado && !contrasena.trim()" />
+      @if (intentoEnviado && !contrasena.trim()) {
+        <p class="error">Ingresa tu contraseña.</p>
+      }
+
+      @if (errorLogin) {
+        <p class="error">{{ errorLogin }}</p>
+      }
+      <button type="submit" class="btn btn-primario">Ingresar</button>
+    </form>
+
+    <div class="ayuda">
+      <strong>Usuarios de demostración</strong>
+      <ul>
+        <li>Mozo: <code>mozo</code> / <code>mozo123</code></li>
+        <li>Cocina: <code>cocina</code> / <code>cocina123</code></li>
+      </ul>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,36 @@
+<app-header />
+<main class="pagina">
+  <div class="titulo">
+    <h1>Pizarra de cocina</h1>
+    <button type="button" class="btn btn-primario" (click)="actualizar()">🔄 Actualizar</button>
+  </div>
+  @if (error) {
+    <p class="error-cocina">{{ error }}</p>
+  }
+  @if (pedidos.length === 0) {
+    <p class="vacio">No hay pedidos registrados todavía. Cuando el mozo registre uno, pulsa «Actualizar».</p>
+  } @else {
+    <div class="tablero">
+      @for (pedido of pedidos; track pedido.id) {
+        <article class="pedido" [class]="'pedido ' + claseEstado(pedido.estado)">
+          <header>
+            <h2>Pedido #{{ pedido.id }}</h2>
+            <span class="etiqueta">{{ etiqueta(pedido.estado) }}</span>
+          </header>
+          <p class="meta">Mesa {{ pedido.mesa }} · 🕒 {{ hora(pedido.fechaHora) }}</p>
+          <ul>
+            @for (item of pedido.detalles; track item.plato.id) {
+              <li><strong>{{ item.cantidad }}×</strong> {{ item.plato.nombre }}</li>
+            }
+          </ul>
+          <div class="botones">
+            @for (estado of estados; track estado) {
+              <button type="button" class="btn-estado" [class.activo]="pedido.estado === estado"
+                [disabled]="pedido.estado === estado" (click)="cambiarEstado(pedido, estado)">{{ etiqueta(estado) }}</button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  }
+</main>
